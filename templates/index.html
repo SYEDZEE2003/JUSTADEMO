@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    {% if player_name and not result %}
+  <meta http-equiv="refresh" content="5;url={{ url_for('timeout') }}">
+{% endif %}
+    <!--we are gonna link our CSS file-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="computer-scene">
+        <section class="game-screen">
+            <h1>Rock Paper Scissors</h1>
+
+{% if player_name %}
+  <p>Welcome, {{ player_name }}!</p>
+
+  <section class="scoreboard">
+    <h2>Your Score</h2>
+    <p>Games played: {{ games }}</p>
+    <p>Wins: {{ wins }}</p>
+    <p>Losses: {{ losses }}</p>
+    <p>Ties: {{ ties }}</p>
+  </section>
+
+  {% if result %}
+    {% if player_choice %}
+      <p>You chose: {{ player_choice }}</p>
+      <p>Computer chose: {{ computer_choice }}</p>
+    {% endif %}
+
+    <h2>{{ result }}</h2>
+
+    <form method="post" action="{{ url_for('game') }}">
+      <input type="hidden" name="player_name" value="{{ player_name }}">
+      <button type="submit">Play Again</button>
+    </form>
+
+    <form method="post" action="{{ url_for('new_game') }}">
+      <button type="submit">New Game</button>
+    </form>
+  {% else %}
+    <p>Choose within 5 seconds:</p>
+
+    <div class="countdown">
+      <span>5</span>
+      <span>4</span>
+      <span>3</span>
+      <span>2</span>
+      <span>1</span>
+    </div>
+
+    <form method="post">
+      <input type="hidden" name="player_name" value="{{ player_name }}">
+
+      <label>
+        <input type="radio" name="choice" value="rock" required>
+        Rock
+      </label>
+
+      <label>
+        <input type="radio" name="choice" value="paper">
+        Paper
+      </label>
+
+      <label>
+        <input type="radio" name="choice" value="scissors">
+        Scissors
+      </label>
+
+      <button type="submit">Lock in choice</button>
+    </form>
+  {% endif %}
+{% else %}
+  <form method="post">
+    <label for="player_name">What’s your name?</label>
+    <input id="player_name" name="player_name" type="text" required>
+    <button type="submit">Start Game</button>
+  </form>
+{% endif %}
+        </section>
+    </main>
+</body>
+</html>
